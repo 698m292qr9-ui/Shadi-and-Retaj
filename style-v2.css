@@ -1,0 +1,237 @@
+/*==================================*/
+/* 1. التنسيقات الأساسية والثيمات   */
+/*==================================*/
+body {
+    font-family: 'Changa', sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.8;
+    text-align: right;
+    transition: background-color 0.5s, color 0.5s;
+    min-height: 100vh;
+}
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+/* الثيم الروز الداكن (Deep Rose Theme) */
+.deep-rose-theme {
+    background-color: #4B0082; /* بنفسجي غامق/مجينتا */
+    color: #FFFAFA; /* أبيض ثلجي */
+}
+.deep-rose-theme h1, .deep-rose-theme h2, .deep-rose-theme h3 {
+    color: #FFC0CB; /* وردي فاتح/زهري */
+}
+
+/* الثيم مزيج الألوان (Rainbow Theme) لصفحة أحبك */
+.rainbow-theme {
+    background: linear-gradient(135deg, #FF69B4, #A350A3, #4B0082); /* تدرج لوني رومانسي */
+    color: #FFFFFF;
+}
+
+/* الثيم المطر (Rainy Bouquet Theme) لصفحة لك أنتِ */
+.rainy-bouquet-theme {
+    background-color: #36454F; /* رمادي غامق يشبه الغيوم */
+    color: #E0FFFF; /* أزرق سماوي فاتح */
+    position: relative;
+    overflow: hidden;
+}
+
+/*==================================*/
+/* 2. المشغل الصوتي وتأثيرات الـ Canvas */
+/*==================================*/
+.music-player-v2 {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 10000;
+    opacity: 0.7;
+}
+#love-petals-canvas, #rain-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/*==================================*/
+/* 3. الصفحة الرئيسية (الترحيب)   */
+/*==================================*/
+.greeting-hero {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    z-index: 200;
+}
+.slow-typing-ar {
+    font-size: 3.5em;
+    font-weight: 700;
+    overflow: hidden;
+    border-right: 2px solid #FFC0CB; /* مؤشر */
+    white-space: nowrap;
+    margin-bottom: 5px;
+}
+.slow-typing-en {
+    font-size: 2.5em;
+    font-style: italic;
+    color: #FF69B4;
+    overflow: hidden;
+    border-right: 2px solid #FF69B4; 
+    white-space: nowrap;
+    opacity: 0; /* يبدأ مخفياً */
+}
+
+/* الخيارات */
+.menu-options-v2 {
+    max-width: 1000px;
+    margin: 0 auto 80px;
+    text-align: center;
+    padding: 0 5%;
+    position: relative;
+    z-index: 200;
+}
+.options-grid-v2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+.option-card-v2 {
+    display: block;
+    padding: 30px;
+    border-radius: 15px;
+    text-decoration: none;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #FFFAFA;
+    border: 1px solid #FFC0CB;
+    transition: background-color 0.3s, transform 0.3s;
+}
+.option-card-v2:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-5px);
+}
+.option-card-v2 p {
+    font-size: 1.5em;
+    font-weight: 700;
+    margin-top: 0;
+}
+.option-card-v2 span {
+    display: block;
+    font-size: 0.9em;
+    color: #FFC0CB;
+}
+
+/*==================================*/
+/* 4. صفحة رسالة الحب (Love Message)  */
+/*==================================*/
+.message-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.back-button-v2 {
+    color: #FFC0CB;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    margin: 30px 0 20px 0;
+    padding-right: 5%;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 200;
+}
+.love-message-container {
+    max-width: 900px;
+    width: 90%;
+    margin-bottom: 50px;
+    padding: 40px;
+    background-color: rgba(0, 0, 0, 0.5); /* لجعل الخلفية واضحة */
+    border-radius: 20px;
+    position: relative;
+    z-index: 200;
+}
+.message-title {
+    font-size: 3em;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #FFD700; /* ذهبي */
+}
+.message-content-box {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('message-background-image.jpg') center/cover;
+    /* ملاحظة: استبدل بصورتك الخاصة */
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #FFC0CB;
+}
+.message-line {
+    font-size: 1.25em;
+    line-height: 2.5;
+    margin: 0;
+    opacity: 0; /* يبدأ مخفياً */
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid rgba(255, 192, 203, 0.5); /* مؤشر الكتابة */
+}
+.signature-v2 {
+    text-align: left;
+    font-size: 1.7em;
+    font-style: italic;
+    color: #FFD700;
+    margin-top: 40px;
+    opacity: 0;
+}
+
+/*==================================*/
+/* 5. صفحة أحبك كالمطر (Love Rain)   */
+/*==================================*/
+.love-rain-page {
+    text-align: center;
+    padding-top: 50px;
+}
+.love-rain-title {
+    font-size: 5em;
+    margin-bottom: 50px;
+    position: relative;
+    z-index: 200;
+    color: #FFFAFA;
+}
+#love-rain-container {
+    height: 80vh; 
+    overflow: hidden;
+    position: relative;
+}
+
+/*==================================*/
+/* 6. صفحة لك أنتِ (For You)         */
+/*==================================*/
+#rain-canvas {
+    z-index: 100;
+}
+.gift-page-content {
+    position: relative;
+    z-index: 200;
+    text-align: center;
+    padding-top: 50px;
+}
+.flower-bouquet img {
+    max-width: 80%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    margin-top: 30px;
+}
+.flower-bouquet p {
+    font-size: 1.5em;
+    font-style: italic;
+    margin-top: 20px;
+    color: #FFC0CB;
+}

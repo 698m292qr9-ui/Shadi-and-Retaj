@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى ريتاج | رسالة خاصة</title>
+    <link rel="stylesheet" href="style-v2.css">
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+</head>
+<body class="deep-rose-theme message-page">
+    <a href="index.html" class="back-button-v2">← عودة للقائمة الرئيسية</a>
+
+    <div class="love-message-container">
+        <h1 class="message-title">إلى ريتاج، تلك الفاتنة التي أسرت قلبي</h1>
+        
+        <div class="message-content-box">
+            <p id="line1" class="message-line"></p>
+            <p id="line2" class="message-line"></p>
+            <p id="line3" class="message-line"></p>
+            <p id="line4" class="message-line"></p>
+            <p id="line5" class="message-line"></p>
+            <p id="line6" class="message-line"></p>
+            <p id="line7" class="message-line"></p>
+            <p id="line8" class="message-line"></p>
+            <p id="line9" class="message-line"></p>
+            <p id="line10" class="message-line"></p>
+            <p class="signature-v2">مُحبكِ، شادي.</p>
+        </div>
+    </div>
+
+    <script src="script-v2.js"></script>
+    <script>
+        // الرسالة المعدلة (مع تصحيح الأخطاء الإملائية)
+        const fullMessage = [
+            "حياتي لم تبدأ إلا عند لحظة دخولكِ لها،",
+            "تلك اللحظة التي ستتخلد في ذاكرتي إلى الأبد،",
+            "لأنها كانت نقطة التغيير الحقيقية بالنسبة لي.",
+            "عندما بدأتُ أتحدث معكِ، رأيتُ بأن الحياة قد تكون أجمل برفقتكِ.",
+            "ومع مرور الوقت، تأكدتُ بأنني لا أستطيع العيش بدونكِ،",
+            "فقد أصبحتِ محور حياتي بأكملها.",
+            "نعم، مررنا بتعثرات كثيرة، ولكن على الرغم من كل شيء، لم ينقص حبنا لبعضنا.",
+            "تخطينا الكثير معاً، ومن أجل بعضنا.",
+            "تضحيات كثيرة بذلناها، ومتأكد بأننا سننسى كل شيء خلفنا عندما تحين لحظة لقائنا.",
+            "تلك اللحظة التي ستجعلنا في أقصى مراحل السعادة.",
+            "لا أعلم متى ستحين، لكن الذي أعلمه بأنها ستأتي بلا شك، وإلى وقتها سأظل أحبكِ كل يوم أكثر من الذي سبقه."
+        ];
+        
+        // تشغيل تأثير الكتابة للرسالة (تعريف الوظيفة في script-v2.js)
+        typeMessageByLine(fullMessage, 70); // 70 مللي ثانية بين الحرف والآخر
+    </script>
+</body>
+</html>
